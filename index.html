@@ -44,7 +44,7 @@
  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 a{color:inherit}
@@ -64,7 +64,7 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 nav{display:flex;gap:20px;font-size:14.5px;margin-inline-start:auto}
 nav a{text-decoration:none;color:var(--muted);padding:4px 0}
 nav a:hover{color:var(--text)}
-@media(max-width:860px){nav{display:none}header .tools{margin-inline-start:auto}}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:4px}header nav{order:3;flex-basis:100%;margin:0 -16px;padding:2px 16px 8px;gap:6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}header nav::-webkit-scrollbar{display:none}header nav a{flex:none;font-size:13.5px;padding:6px 11px;border:1px solid var(--line);background:var(--surface);color:var(--text)}header .tools{margin-inline-start:auto}}
 .tools{display:flex;align-items:center;gap:8px}
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 .icon-btn svg{width:18px;height:18px}
@@ -88,7 +88,10 @@ nav a:hover{color:var(--text)}
 h1{font-size:clamp(30px,5.6vw,52px);line-height:1.2;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--accent)}
 .lead{color:var(--muted);max-width:58ch;margin:0 0 18px;font-size:17px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.paths{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.paths .btn{padding:13px 18px}
+@media(max-width:480px){.paths .btn{flex:1 1 100%}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
 .chips li{display:flex;align-items:center;gap:6px;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 .chips svg{width:15px;height:15px;color:var(--accent)}
 
@@ -143,7 +146,7 @@ select:focus,input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 
 .swatches input:focus-visible+label{outline:3px solid var(--signal)}
 .cname{font-weight:400;color:var(--muted);font-size:13px}
 .stepper{display:flex;height:44px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2)}
-.stepper button{width:44px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer;font-family:inherit}
+.stepper button{flex:none;width:44px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer;font-family:inherit}
 .stepper button:hover{background:var(--accent-soft)}
 .stepper input{border:0;border-radius:0;text-align:center;height:100%;background:transparent;-moz-appearance:textfield}
 .stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
@@ -157,7 +160,7 @@ select:focus,input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 
 .price{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-bottom:6px}
 .price b{font-size:36px;color:var(--accent);font-variant-numeric:tabular-nums;direction:ltr}
 details.bd{font-size:13.5px;color:var(--muted);margin-bottom:14px}
-details.bd summary{cursor:pointer;width:max-content}
+details.bd summary{cursor:pointer;width:max-content;padding:8px 0;min-height:40px}
 .bd dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:8px 0 0;background:var(--surface-2);border-radius:10px;padding:10px 12px}
 .bd dt{margin:0}.bd dd{margin:0;direction:rtl;text-align:left;color:var(--text);font-variant-numeric:tabular-nums}
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
@@ -289,6 +292,9 @@ dialog.cart::backdrop{background:rgba(5,12,16,.55)}
 @keyframes bump{40%{transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}.cartbar.bump{animation:none}}
 body.has-cart{padding-bottom:84px}
+@media(max-width:600px){.fab{width:50px!important;height:50px!important;left:12px}.fab svg{width:26px;height:26px}}
+.fab{transition:transform .25s,opacity .25s}
+.fab.away{opacity:0;transform:translateY(16px);pointer-events:none}
 body.has-cart .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 [hidden]{display:none!important}
 
@@ -338,7 +344,8 @@ h2{font-size:clamp(24px,3.4vw,30px);margin:0 0 6px;line-height:1.3}
 
 footer{padding:28px 0 36px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-footer nav{display:flex;margin:0}
+footer nav{display:flex;margin:0;flex-wrap:wrap;gap:4px 16px}
+footer nav a{padding:8px 0}
 .socials{display:flex;gap:8px;flex-wrap:wrap}
 .socials a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--text);transition:color .2s,border-color .2s}
 .socials a:hover{color:var(--accent);border-color:var(--accent)}
@@ -413,7 +420,7 @@ footer nav{display:flex;margin:0}
 
 <header><div class="wrap">
  <a class="logo" href="#top" aria-label="كيان ميكر لاب – الرئيسية"><svg class="m" aria-hidden="true"><use href="#logo-mark"/></svg><svg class="w" aria-hidden="true"><use href="#logo-word"/></svg></a>
- <nav aria-label="الأقسام"><a href="#calc">احسب السعر</a><a href="#new">🔥 جديد</a><a href="#shop">المتجر</a><a href="#how">كيف نشتغل</a><a href="#services">الخدمات</a><a href="#materials">الخامات</a><a href="#works">الأعمال</a><a href="#faq">أسئلة</a></nav>
+ <nav aria-label="الأقسام"><a href="#calc">احسب السعر</a><a href="#new">🔥 جديد</a><a href="#shop">المتجر</a><a href="#how">كيف نشتغل</a><a href="#services">الخدمات</a><a href="#materials">الخامات</a><a href="#faq">أسئلة</a></nav>
  <div class="tools">
   <button class="icon-btn" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg><use href="#i-moon"/></svg></button>
   <a class="btn cta-h" href="#calc"><svg><use href="#i-up"/></svg>ارفع ملفك</a>
@@ -427,14 +434,13 @@ footer nav{display:flex;margin:0}
  <p class="lead">معاينة ثلاثية الأبعاد لقطعتك، مع حساب الأبعاد والوزن ووقت الطباعة والسعر التقريبي قبل ما تتواصل معنا.</p>
  <ul class="chips">
   <li class="newchip"><a href="#new" style="color:inherit;text-decoration:none">🔥 جديد: ميداليات السيارات</a></li>
-  <li><svg><use href="#i-check"/></svg>معاينة فورية بالمتصفح</li>
-  <li><svg><use href="#i-check"/></svg>ملفك ما بينرفع لأي سيرفر</li>
-  <li><svg><use href="#i-check"/></svg>طلب مباشر عبر واتساب</li>
-  <li><svg><use href="#i-check"/></svg>توصيل إلى كافة المناطق اللبنانية</li>
-  <li><svg><use href="#i-check"/></svg>الدفع عند الاستلام</li>
  </ul>
+ <div class="paths">
+  <a class="btn" href="#shop"><svg><use href="#c-gifts"/></svg>تسوّق الميداليات والقطع</a>
+  <a class="btn alt" href="#calcCard"><svg><use href="#i-file"/></svg>عندي ملف، احسبلي السعر</a>
+ </div>
 
- <div class="calc">
+ <div class="calc" id="calcCard">
   <div class="card">
    <div class="view" id="view" tabindex="0" role="button" aria-label="اختر ملف STL أو 3MF">
     <div class="hint">
@@ -546,17 +552,7 @@ footer nav{display:flex;margin:0}
  <div class="mats" id="matCards"></div>
 </div></section>
 
-<section id="works" class="alt-bg"><div class="wrap">
- <h2>أمثلة من أعمالنا</h2><p class="sub">أنواع المشاريع اللي منفذها بالمختبر.</p>
- <!-- لإضافة صورة حقيقية: استبدل <svg> داخل .pic بـ <img src="..." alt="..."> -->
- <div class="grid works">
-  <div class="card w"><div class="pic"><svg><use href="#i-gear"/></svg></div><div class="txt"><h3>قطع هندسية ومفقودة</h3><p>تروس وقطع بديلة بحسب القياس.</p></div></div>
-  <div class="card w"><div class="pic"><svg><use href="#i-mold"/></svg></div><div class="txt"><h3>قوالب ومجسمات</h3><p>قوالب مخصصة وماكيتات ونماذج أولية.</p></div></div>
-  <div class="card w"><div class="pic"><svg><use href="#i-gift"/></svg></div><div class="txt"><h3>هدايا مخصصة</h3><p>مجسمات وتحف بأسماء وتصاميم خاصة.</p></div></div>
- </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
+<section id="faq" class="alt-bg"><div class="wrap">
  <h2>أسئلة شائعة</h2><p class="sub">إذا ما لقيت جوابك، راسلنا عالواتساب.</p>
  <div class="faq">
   <details><summary>هل السعر اللي بتطلعه الحاسبة نهائي؟</summary><p>لا، هو سعر تقديري مبني على حجم القطعة والخامة والتعبئة. منأكدلك السعر النهائي بعد ما نراجع الملف.</p></details>
@@ -689,6 +685,10 @@ $('cname').textContent=color()[0];
 $('matCards').innerHTML=Object.keys(CFG.mats).map(function(k){var m=CFG.mats[k];
  return '<div class="card mat"><h3>'+k+'</h3><p>'+m.txt+'</p><div class="meter">'+
  '<span>القوة</span><i style="--v:'+m.str+'%"></i><span>تحمّل الحرارة</span><i style="--v:'+m.heat+'%"></i><span>المرونة</span><i style="--v:'+m.flex+'%"></i></div></div>'}).join('');
+
+/* ---- زر الواتساب العايم: بيختفي وقت التمرير لحتى ما يغطّي المحتوى ---- */
+(function(){var f=document.querySelector('.fab'),t;if(!f)return;
+ addEventListener('scroll',function(){f.classList.add('away');clearTimeout(t);t=setTimeout(function(){f.classList.remove('away')},600)},{passive:true})})();
 
 /* ---- social links ---- */
 (function(){
