@@ -219,6 +219,10 @@ details.bd summary{cursor:pointer;width:max-content}
 .hot{display:inline-flex;align-items:center;gap:4px;background:#e8452c;color:#fff;font-size:12px;font-weight:700;padding:3px 9px}
 .coll-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:900px){.coll-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}.coll-grid::-webkit-scrollbar{display:none}.kc{flex:0 0 68%;scroll-snap-align:start}}
+.coll-cars .kc .ph{aspect-ratio:1/1}
+.kc.custom .ph{display:grid;place-items:center;cursor:default;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--surface-2);color:var(--accent);text-align:center;padding:16px}
+.kc.custom .ph svg{width:56px;height:56px;margin:0 auto 8px}
+.kc.custom .ph b{display:block;color:var(--text);font-size:16px}
 .kc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);overflow:hidden}
 .kc .ph{position:relative;aspect-ratio:4/5;padding:0;border:0;cursor:zoom-in;background:var(--surface-2);display:block;width:100%}
 .kc .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
@@ -422,7 +426,7 @@ footer nav{display:flex;margin:0}
  <h1>ارفع ملف STL أو 3MF،<br>وشوف <em>سعره فوراً</em>.</h1>
  <p class="lead">معاينة ثلاثية الأبعاد لقطعتك، مع حساب الأبعاد والوزن ووقت الطباعة والسعر التقريبي قبل ما تتواصل معنا.</p>
  <ul class="chips">
-  <li class="newchip"><a href="#new" style="color:inherit;text-decoration:none">🔥 جديد: كولكشن الميداليات</a></li>
+  <li class="newchip"><a href="#new" style="color:inherit;text-decoration:none">🔥 جديد: ميداليات السيارات</a></li>
   <li><svg><use href="#i-check"/></svg>معاينة فورية بالمتصفح</li>
   <li><svg><use href="#i-check"/></svg>ملفك ما بينرفع لأي سيرفر</li>
   <li><svg><use href="#i-check"/></svg>طلب مباشر عبر واتساب</li>
@@ -497,9 +501,13 @@ footer nav{display:flex;margin:0}
 
 <section id="shop" class="alt-bg"><div class="wrap">
  <h2>المتجر</h2><p class="sub">قطع جاهزة منطبعها عالطلب بالـ PLA وباللون اللي بتختاره. ضيف القطع للسلة، وابعت طلبك كله برسالة واتساب وحدة.</p>
- <div class="coll" id="new">
-  <div class="coll-h"><div><h3><span class="hot">🔥 جديد</span>كولكشن الميداليات</h3><p>ميداليات بتحكي عن شغفك: قهوة، جيم، فوتبول، بوكس، جيمينغ، ولبنان. اختار تصميمك واسألنا عالسعر والألوان.</p></div></div>
-  <div class="coll-grid" id="collGrid"></div>
+ <div class="coll coll-cars" id="new">
+  <div class="coll-h"><div><h3><span class="hot">🔥 جديد</span>ميداليات السيارات</h3><p>إذا سيارتك إلها مكانة خاصة… هالميدالية إلك! واجهة سيارتك بتفاصيلها، ومنضيفلك <b>رقم سيارتك أو كتابة بتحبها</b>. اختار سيارتك واسألنا عالسعر.</p></div></div>
+  <div class="coll-grid" id="carsGrid"></div>
+ </div>
+ <div class="coll" id="charms">
+  <div class="coll-h"><div><h3>كولكشن الميداليات</h3><p>ميداليات بتحكي عن شغفك: قهوة، جيم، فوتبول، بوكس، جيمينغ، ولبنان. اختار تصميمك واسألنا عالسعر والألوان.</p></div></div>
+  <div class="coll-grid" id="charmsGrid"></div>
  </div>
  <div class="bundles-h"><h3>الباقات</h3><small>قطع بتمشي مع بعض، بطلب واحد</small></div>
  <div class="bundles" id="bundles"></div>
@@ -730,30 +738,49 @@ var PRODUCTS=[
  {id:57497,c:'gifts',n:'علبة هدية على شكل قلب',g:41,h:5.21,by:'Devmiser',lic:'CC BY',src:'https://www.printables.com/model/57497-heart-shaped-box-v2',img:'assets/products/57497.jpg'},
  {id:56287,c:'gifts',n:'سوار قلوب',g:10,h:1.55,by:'M4NU',lic:'CC BY',src:'https://www.printables.com/model/56287-unchain-my-heart-print-in-place-bracelet',img:'assets/products/56287.jpg'}
 ];
-/* ---- كولكشن الميداليات (بلا سعر: الطلب عالواتساب) ---- */
-var COLLECTION=[ // img: assets/collection/<الملف>.jpg
- {k:'coffee',n:'ميدالية القهوة',d:'كوب قهوة، حبّات بن، وكرواسون'},
- {k:'gym',n:'ميدالية الجيم',d:'دمبل، صحن أوزان، وشيكر'},
- {k:'lebanon',n:'ميدالية لبنان',d:'أرزة، خريطة لبنان، ودلّة قهوة'},
- {k:'football',n:'ميدالية الفوتبول',d:'طابة، حذاء، وكأس'},
- {k:'boxing',n:'ميدالية البوكس',d:'كف ملاكمة، كيس، وحبل نط'},
- {k:'gaming',n:'ميدالية الجيمينغ',d:'يد تحكّم، نرد D20، وقلب بكسل'},
- {k:'spartan',n:'خوذة إسبارطي',d:'ميدالية خوذة بتفاصيل دقيقة'},
- {k:'cedar-map',n:'خريطة لبنان والأرزة',d:'ميدالية خريطة لبنان مع الأرزة'}
+/* ---- الكولكشنات (بلا سعر: الطلب عالواتساب) ---- */
+// لإضافة قطعة: زيد سطر بالـ items، وحط الصورة بـ assets/collection/<dir>/<k>.jpg
+var COLLECTIONS=[
+ {grid:'carsGrid',dir:'cars',title:'ميداليات السيارات',
+  ask:'\nموديل سيارتي وسنتها: \nالرقم أو الكتابة اللي بدي ياها: ',
+  custom:{n:'سيارتك مش هون؟',d:'ابعتلنا موديل سيارتك، ومنصمملك ميداليتها.'},
+  items:[
+  {k:'mercedes-amg',n:'Mercedes-AMG',d:'واجهة AMG بالشبك والشعار'},
+  {k:'audi',n:'Audi',d:'واجهة Audi بالشبك والأضواء'},
+  {k:'lamborghini',n:'Lamborghini',d:'واجهة Lamborghini بالتفاصيل'},
+  {k:'toyota',n:'Toyota',d:'واجهة Toyota بالشبك الفضي'},
+  {k:'bmw',n:'BMW',d:'واجهة BMW بالكلية الكبيرة'},
+  {k:'mercedes',n:'Mercedes',d:'واجهة Mercedes بالنجمة'}]},
+ {grid:'charmsGrid',dir:'',title:'كولكشن الميداليات',ask:'\nشو الألوان المتوفرة؟',items:[
+  {k:'coffee',n:'ميدالية القهوة',d:'كوب قهوة، حبّات بن، وكرواسون'},
+  {k:'gym',n:'ميدالية الجيم',d:'دمبل، صحن أوزان، وشيكر'},
+  {k:'lebanon',n:'ميدالية لبنان',d:'أرزة، خريطة لبنان، ودلّة قهوة'},
+  {k:'football',n:'ميدالية الفوتبول',d:'طابة، حذاء، وكأس'},
+  {k:'boxing',n:'ميدالية البوكس',d:'كف ملاكمة، كيس، وحبل نط'},
+  {k:'gaming',n:'ميدالية الجيمينغ',d:'يد تحكّم، نرد D20، وقلب بكسل'},
+  {k:'spartan',n:'خوذة إسبارطي',d:'ميدالية خوذة بتفاصيل دقيقة'},
+  {k:'cedar-map',n:'خريطة لبنان والأرزة',d:'ميدالية خريطة لبنان مع الأرزة'}]}
 ];
 (function(){
- var g=$('collGrid');if(!g)return;
- function img(c){return 'assets/collection/'+c.k+'.jpg'}
- g.innerHTML=COLLECTION.map(function(c,i){
-  return '<article class="kc"><button class="ph" type="button" data-z="'+i+'" aria-label="كبّر صورة '+c.n+'"><img src="'+img(c)+'" alt="'+c.n+'" loading="lazy"><span class="hot tag">جديد</span></button>'+
-  '<div class="bd2"><b>'+c.n+'</b><small>'+c.d+'</small><button class="btn wa" type="button" data-ask="'+i+'"><svg><use href="#i-wa"/></svg>اطلبها عالواتساب</button><span class="ask">السعر والألوان بالرسالة</span></div></article>'}).join('');
- function ask(i){var c=COLLECTION[i];
-  var msg='مرحباً كيان ميكر لاب 👋\nعجبتني «'+c.n+'» من كولكشن الميداليات الجديد.\nقديش سعرها؟ وشو الألوان المتوفرة؟\n\nالصورة: '+location.origin+location.pathname.replace(/[^/]*$/,'')+img(c);
+ var lb=$('lbDlg'),curC=null,curI=0;
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+ function img(C,c){return 'assets/collection/'+(C.dir?C.dir+'/':'')+c.k+'.jpg'}
+ function ask(C,i){var c=i==null?null:C.items[i],base=location.origin+location.pathname.replace(/[^/]*$/,'');
+  var msg=c?'مرحباً كيان ميكر لاب 👋\nعجبتني «'+c.n+'» من '+C.title+'.\nقديش سعرها؟'+C.ask+'\n\nالصورة: '+base+img(C,c)
+           :'مرحباً كيان ميكر لاب 👋\nبدي ميدالية لسيارتي، وما لقيتها بـ'+C.title+'.'+C.ask+'\n(رح ابعتلكن صورة لسيارتي)';
   window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank','noopener')}
- var lb=$('lbDlg'),cur=0;
- g.addEventListener('click',function(e){var a=e.target.closest('[data-ask]');if(a)return ask(+a.dataset.ask);
-  var z=e.target.closest('[data-z]');if(z){cur=+z.dataset.z;$('lbImg').src=img(COLLECTION[cur]);$('lbImg').alt=COLLECTION[cur].n;lb.showModal?lb.showModal():lb.setAttribute('open','')}});
- $('lbAsk').addEventListener('click',function(){ask(cur)});
+ COLLECTIONS.forEach(function(C){
+  var g=$(C.grid);if(!g)return;
+  g.innerHTML=C.items.map(function(c,i){
+   return '<article class="kc"><button class="ph" type="button" data-z="'+i+'" aria-label="كبّر صورة '+esc(c.n)+'"><img src="'+img(C,c)+'" alt="'+esc(c.n)+'" loading="lazy"><span class="hot tag">جديد</span></button>'+
+   '<div class="bd2"><b>'+esc(c.n)+'</b><small>'+esc(c.d)+'</small><button class="btn wa" type="button" data-ask="'+i+'"><svg><use href="#i-wa"/></svg>اطلبها عالواتساب</button><span class="ask">السعر بالرسالة</span></div></article>'}).join('')+
+   (C.custom?'<article class="kc custom"><div class="ph"><div><svg><use href="#c-car"/></svg><b>'+esc(C.custom.n)+'</b></div></div><div class="bd2"><small>'+esc(C.custom.d)+'</small><button class="btn wa" type="button" data-custom="1"><svg><use href="#i-wa"/></svg>اطلب تصميم لسيارتك</button><span class="ask">ابعتلنا صورة سيارتك</span></div></article>':'');
+  g.addEventListener('click',function(e){
+   var a=e.target.closest('[data-ask]');if(a)return ask(C,+a.dataset.ask);
+   if(e.target.closest('[data-custom]'))return ask(C,null);
+   var z=e.target.closest('[data-z]');if(z){curC=C;curI=+z.dataset.z;$('lbImg').src=img(C,C.items[curI]);$('lbImg').alt=C.items[curI].n;lb.showModal?lb.showModal():lb.setAttribute('open','')}});
+ });
+ $('lbAsk').addEventListener('click',function(){if(curC)ask(curC,curI)});
  lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
 })();
 
