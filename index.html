@@ -19,7 +19,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script>/* الوضع الليلي هو الافتراضي (هوية كيان) */try{document.documentElement.dataset.theme=localStorage.getItem('kml-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <style>
 :root{
  --bg:#f1f5f6;--surface:#fff;--surface-2:#f5f8f9;--text:#111a1f;--muted:#55666d;
@@ -61,10 +62,30 @@ header .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .logo .m{width:36px;height:36px}
 .logo .w{width:112px;height:36px}
 .lb{fill:var(--logo-b)}
-nav{display:flex;gap:20px;font-size:14.5px;margin-inline-start:auto}
-nav a{text-decoration:none;color:var(--muted);padding:4px 0}
-nav a:hover{color:var(--text)}
-@media(max-width:860px){header .wrap{flex-wrap:wrap;height:auto;padding-top:8px;row-gap:4px}header nav{order:3;flex-basis:100%;margin:0 -16px;padding:2px 16px 8px;gap:6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}header nav::-webkit-scrollbar{display:none}header nav a{flex:none;font-size:13.5px;padding:6px 11px;border:1px solid var(--line);background:var(--surface);color:var(--text)}header .tools{margin-inline-start:auto}}
+nav{display:flex;align-items:center;gap:4px;font-size:14.5px;margin-inline-start:auto}
+nav a{position:relative;text-decoration:none;color:var(--muted);padding:8px 12px;font-weight:500;transition:color .2s}
+nav a:hover,nav a.on{color:var(--text)}
+nav a::after{content:"";position:absolute;inset-inline:12px;bottom:2px;height:2px;background:var(--brand);transform:scaleX(0);transition:transform .25s}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+nav .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8452c;margin-inline-start:6px;vertical-align:middle;box-shadow:0 0 0 0 rgba(232,69,44,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(232,69,44,0)}100%{box-shadow:0 0 0 0 rgba(232,69,44,0)}}
+nav .nv-wa{display:none}
+.icon-btn.menu-btn{display:none;flex-direction:column;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:980px){
+ header .wrap{position:relative}
+ .icon-btn.menu-btn{display:grid;place-items:center;align-content:center}
+ nav{position:absolute;top:calc(100% + 1px);inset-inline:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 16px 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
+ nav.open{opacity:1;visibility:visible;transform:none}
+ nav a{padding:14px 4px;font-size:16px;color:var(--text);border-bottom:1px solid var(--line)}
+ nav a::after{display:none}
+ nav .nv-wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;border:0;background:var(--wa);color:#fff;font-weight:700}
+ nav .nv-wa svg{width:20px;height:20px}
+ header .tools{margin-inline-start:auto}
+}
 .tools{display:flex;align-items:center;gap:8px}
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 .icon-btn svg{width:18px;height:18px}
@@ -85,8 +106,10 @@ nav a:hover{color:var(--text)}
 /* hero */
 .hero{background:radial-gradient(1000px 420px at 85% -10%,var(--accent-soft),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px;padding:48px 0 56px;border-bottom:1px solid var(--line)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px;margin-bottom:14px}
-h1{font-size:clamp(30px,5.6vw,52px);line-height:1.2;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h1,h2,h3,.logo,.price b,.pr{font-family:Rubik,"IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--accent)}
+:root[data-theme=dark] h1 em{text-shadow:0 0 28px rgba(116,209,227,.55),0 0 2px rgba(116,209,227,.6)}
 .lead{color:var(--muted);max-width:58ch;margin:0 0 18px;font-size:17px}
 .paths{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .paths .btn{padding:13px 18px}
@@ -301,7 +324,8 @@ body.has-cart .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 /* sections */
 section{padding:64px 0}
 .alt-bg{background:var(--surface);border-block:1px solid var(--line)}
-h2{font-size:clamp(24px,3.4vw,30px);margin:0 0 6px;line-height:1.3}
+h2{font-size:clamp(26px,3.6vw,34px);margin:0 0 8px;line-height:1.25;font-weight:800}
+section>.wrap>h2::before{content:"";display:block;width:38px;height:4px;background:var(--brand);margin-bottom:14px;clip-path:polygon(4px 0,100% 0,calc(100% - 3px) 100%,0 100%)}
 .sub{color:var(--muted);margin:0 0 28px;max-width:60ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .grid h3{margin:0 0 4px;font-size:18px}
@@ -420,10 +444,19 @@ footer nav a{padding:8px 0}
 
 <header><div class="wrap">
  <a class="logo" href="#top" aria-label="كيان ميكر لاب – الرئيسية"><svg class="m" aria-hidden="true"><use href="#logo-mark"/></svg><svg class="w" aria-hidden="true"><use href="#logo-word"/></svg></a>
- <nav aria-label="الأقسام"><a href="#calc">احسب السعر</a><a href="#new">🔥 جديد</a><a href="#shop">المتجر</a><a href="#how">كيف نشتغل</a><a href="#services">الخدمات</a><a href="#materials">الخامات</a><a href="#faq">أسئلة</a></nav>
+ <nav id="mainNav" aria-label="الأقسام">
+  <a href="#new" class="nv-new">جديد<i class="dot" aria-hidden="true"></i></a>
+  <a href="#shop">المتجر</a>
+  <a href="#calc">احسب السعر</a>
+  <a href="#how">كيف نشتغل</a>
+  <a href="#services">الخدمات</a>
+  <a href="#faq">أسئلة شائعة</a>
+  <a href="https://wa.me/96181424535" target="_blank" rel="noopener" class="nv-wa"><svg><use href="#i-wa"/></svg>تواصل معنا</a>
+ </nav>
  <div class="tools">
   <button class="icon-btn" id="theme" type="button" aria-label="تبديل الوضع الليلي"><svg><use href="#i-moon"/></svg></button>
-  <a class="btn cta-h" href="#calc"><svg><use href="#i-up"/></svg>ارفع ملفك</a>
+  <a class="btn cta-h" href="#shop">تسوّق الآن</a>
+  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
  </div>
 </div></header>
 
@@ -660,7 +693,7 @@ $('yr').textContent=new Date().getFullYear();
  function sys(){return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
  function cur(){return root.dataset.theme||sys()}
  function paint(){btn.innerHTML='<svg><use href="#i-'+(cur()==='dark'?'sun':'moon')+'"/></svg>'}
- try{var s=localStorage.getItem('kml-theme');if(s)root.dataset.theme=s}catch(e){}
+ if(!root.dataset.theme)root.dataset.theme='dark';
  paint();
  btn.addEventListener('click',function(){var t=cur()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('kml-theme',t)}catch(e){}paint()});
 })();
@@ -689,6 +722,17 @@ $('matCards').innerHTML=Object.keys(CFG.mats).map(function(k){var m=CFG.mats[k];
 /* ---- زر الواتساب العايم: بيختفي وقت التمرير لحتى ما يغطّي المحتوى ---- */
 (function(){var f=document.querySelector('.fab'),t;if(!f)return;
  addEventListener('scroll',function(){f.classList.add('away');clearTimeout(t);t=setTimeout(function(){f.classList.remove('away')},600)},{passive:true})})();
+
+/* ---- قائمة الموبايل + تمييز القسم الحالي ---- */
+(function(){var b=$('menuBtn'),n=$('mainNav');if(!b||!n)return;
+ function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+ b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'))});
+ n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',function(e){if(!e.target.closest('header'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+ var L=[].slice.call(n.querySelectorAll('a[href^="#"]')).map(function(a){return{a:a,s:document.getElementById(a.getAttribute('href').slice(1))}}).filter(function(x){return x.s}),tk;
+ function mark(){var y=innerHeight*.4,cur=null;L.forEach(function(x){if(x.s.getBoundingClientRect().top<y)cur=cur&&cur.s.getBoundingClientRect().top>x.s.getBoundingClientRect().top?cur:x});L.forEach(function(x){x.a.classList.toggle('on',x===cur)})}
+ addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(function(){tk=0;mark()})},{passive:true});mark();})();
 
 /* ---- social links ---- */
 (function(){
