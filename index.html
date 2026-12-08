@@ -104,6 +104,7 @@ nav .nv-wa{display:none}
 @media(max-width:480px){header .btn.cta-h{display:none}}
 
 /* hero */
+.hero h1{font-size:clamp(38px,7vw,68px)}
 .hero{background:radial-gradient(1000px 420px at 85% -10%,var(--accent-soft),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px;padding:48px 0 56px;border-bottom:1px solid var(--line)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px;margin-bottom:14px}
 h1,h2,h3,.logo,.price b,.pr{font-family:Rubik,"IBM Plex Sans Arabic",Tahoma,sans-serif}
@@ -111,6 +112,20 @@ h1{font-size:clamp(32px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:8
 h1 em{font-style:normal;color:var(--accent)}
 :root[data-theme=dark] h1 em{text-shadow:0 0 28px rgba(116,209,227,.55),0 0 2px rgba(116,209,227,.6)}
 .lead{color:var(--muted);max-width:58ch;margin:0 0 18px;font-size:17px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+.trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:6px}.trust svg{width:17px;height:17px;color:var(--brand)}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.15fr;gap:10px;aspect-ratio:1/1}
+.collage img{width:100%;height:100%;object-fit:cover;--c1:22px;--c2:15px;clip-path:polygon(var(--c1) 0,100% 0,100% calc(100% - var(--c2)),calc(100% - var(--c2)) 100%,0 100%,0 var(--c1));box-shadow:0 0 0 1px var(--line)}
+.collage .c1{grid-column:1/3;object-position:center 55%}
+@media(max-width:880px){.collage{aspect-ratio:auto;grid-template-rows:150px 170px}}
+.maker{border-top:1px solid var(--line)}
+.kc .pr2{font-family:Rubik,sans-serif;font-size:21px;font-weight:800;direction:ltr;color:var(--text)}
+.kc .opt{width:100%;height:38px;padding:0 10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px}
+.kc .opt:focus{border-color:var(--accent);outline:none}
+.kc .row2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.ci .tx{font-size:12px;color:var(--accent)}
 .paths{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .paths .btn{padding:13px 18px}
 @media(max-width:480px){.paths .btn{flex:1 1 100%}}
@@ -447,8 +462,8 @@ footer nav a{padding:8px 0}
  <nav id="mainNav" aria-label="الأقسام">
   <a href="#new" class="nv-new">جديد<i class="dot" aria-hidden="true"></i></a>
   <a href="#shop">المتجر</a>
-  <a href="#calc">احسب السعر</a>
-  <a href="#how">كيف نشتغل</a>
+  <a href="#how">كيف بتطلب</a>
+  <a href="#calc">طباعة ملفك</a>
   <a href="#services">الخدمات</a>
   <a href="#faq">أسئلة شائعة</a>
   <a href="https://wa.me/96181424535" target="_blank" rel="noopener" class="nv-wa"><svg><use href="#i-wa"/></svg>تواصل معنا</a>
@@ -461,18 +476,69 @@ footer nav a{padding:8px 0}
 </div></header>
 
 <main id="top">
-<div class="hero" id="calc"><div class="wrap">
- <span class="eyebrow"><svg width="14" height="14"><use href="#i-cube"/></svg>طباعة ثلاثية الأبعاد حسب الطلب</span>
- <h1>ارفع ملف STL أو 3MF،<br>وشوف <em>سعره فوراً</em>.</h1>
- <p class="lead">معاينة ثلاثية الأبعاد لقطعتك، مع حساب الأبعاد والوزن ووقت الطباعة والسعر التقريبي قبل ما تتواصل معنا.</p>
- <ul class="chips">
-  <li class="newchip"><a href="#new" style="color:inherit;text-decoration:none">🔥 جديد: ميداليات السيارات</a></li>
- </ul>
- <div class="paths">
-  <a class="btn" href="#shop"><svg><use href="#c-gifts"/></svg>تسوّق الميداليات والقطع</a>
-  <a class="btn alt" href="#calcCard"><svg><use href="#i-file"/></svg>عندي ملف، احسبلي السعر</a>
+<div class="hero" id="home"><div class="wrap hero-grid">
+ <div class="hero-txt">
+  <span class="eyebrow"><svg width="14" height="14"><use href="#i-cube"/></svg>هدايا وميداليات مطبوعة 3D</span>
+  <h1>هدايا بتحكي<br><em>عنك</em>.</h1>
+  <p class="lead">ميداليات سيارات بنمرة سيارتك، ميداليات بشغفك، وقطع مفيدة للبيت والسيارة. منطبعها على ذوقك ومنوصّلها لعندك.</p>
+  <div class="paths">
+   <a class="btn" href="#shop"><svg><use href="#c-gifts"/></svg>تسوّق الآن</a>
+   <a class="btn alt" href="#new">🔥 ميداليات السيارات</a>
+  </div>
+  <ul class="trust">
+   <li><svg><use href="#i-truck"/></svg>توصيل لكل لبنان</li>
+   <li><svg><use href="#i-wallet"/></svg>الدفع عند الاستلام</li>
+   <li><svg><use href="#i-check"/></svg>اسمك أو رقمك عليها</li>
+  </ul>
  </div>
+ <div class="collage" aria-hidden="true">
+  <img src="assets/collection/cars/mercedes-amg.jpg" alt="" class="c1">
+  <img src="assets/collection/coffee.jpg" alt="" class="c2">
+  <img src="assets/collection/lebanon.jpg" alt="" class="c3">
+ </div>
+</div></div>
 
+<section class="hl" aria-label="معلومات مهمة"><div class="wrap"><div class="hl-grid">
+ <div class="hl-item"><div class="ic"><svg><use href="#i-truck"/></svg></div><div><h3>توصيل لكل لبنان</h3><p>5$ للطلب كلّه، لأي منطقة.</p></div></div>
+ <div class="hl-item"><div class="ic"><svg><use href="#i-wallet"/></svg></div><div><h3>الدفع عند الاستلام</h3><p>للطلبات فوق 10$، تأكيد بعربون عبر Whish Money.</p></div></div>
+ <div class="hl-item"><div class="ic"><svg><use href="#i-check"/></svg></div><div><h3>على ذوقك</h3><p>اختار اللون، وضيف اسمك أو رقم سيارتك.</p></div></div>
+ <div class="hl-item"><div class="ic"><svg><use href="#i-ruler"/></svg></div><div><h3>تصميم وهندسة عكسية</h3><p>ما عندك ملف؟ منرسملك القطعة من صورة أو قياس.</p></div></div>
+</div></div></section>
+
+<section id="shop" class="alt-bg"><div class="wrap">
+ <h2>المتجر</h2><p class="sub">ضيف القطع للسلة، وابعت طلبك كله برسالة واتساب وحدة. منطبعها عالطلب، باللون اللي بتختاره.</p>
+ <div class="coll coll-cars" id="new">
+  <div class="coll-h"><div><h3><span class="hot">🔥 جديد</span>ميداليات السيارات</h3><p>إذا سيارتك إلها مكانة خاصة… هالميدالية إلك! واجهة سيارتك بتفاصيلها، ومنضيفلك <b>رقم سيارتك أو كتابة بتحبها</b>. اكتب الرقم وضيفها للسلة.</p></div></div>
+  <div class="coll-grid" id="carsGrid"></div>
+ </div>
+ <div class="coll" id="charms">
+  <div class="coll-h"><div><h3>كولكشن الميداليات</h3><p>ميداليات بتحكي عن شغفك: قهوة، جيم، فوتبول، بوكس، جيمينغ، ولبنان.</p></div></div>
+  <div class="coll-grid" id="charmsGrid"></div>
+ </div>
+ <div class="bundles-h"><h3>الباقات</h3><small>قطع بتمشي مع بعض، بطلب واحد</small></div>
+ <div class="bundles" id="bundles"></div>
+ <div class="bundles-h"><h3>الأقسام</h3></div>
+ <div class="tiles" id="tiles"></div>
+ <div id="catView" hidden>
+  <div class="shopbar"><button class="back" type="button" id="backCats"><svg><use href="#i-back"/></svg>كل الأقسام</button><h3 id="catTitle"></h3></div>
+  <div class="cats" id="cats" role="toolbar" aria-label="أقسام المتجر"></div>
+  <div class="products" id="products"></div>
+ </div>
+ <p class="shop-note">الأسعار تقريبية للقطعة الوحدة بالـ PLA ومن دون التوصيل (5$)، ومنأكدها عالواتساب. الطلبات الصغيرة إلها رسم تجهيز، وبيصغر لحاله كل ما زدت قطع لحد ما يروح. الدفع عند الاستلام. الصور توضيحية، والقطعة الحقيقية ممكن تختلف شوي باللون والتفاصيل. التصاميم من مصمّمين على Printables برخص بتسمح بالبيع، واسم كل مصمّم مذكور مع تصميمه.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <h2>كيف بتطلب؟</h2><p class="sub">أربع خطوات، وقطعتك بتوصل لعندك.</p>
+ <ol class="steps">
+  <li><h3>اختار قطعتك</h3><p>من المتجر، أو ابعتلنا فكرتك أو ملفك.</p></li>
+  <li><h3>خصّصها</h3><p>اللون، الاسم، أو رقم سيارتك. انت بتقرر.</p></li>
+  <li><h3>ابعت الطلب</h3><p>السلة بتجهّزلك رسالة واتساب فيها كل التفاصيل.</p></li>
+  <li><h3>استلمها لعندك</h3><p>توصيل لكل لبنان، والدفع عند الاستلام.</p></li>
+ </ol>
+</div></section>
+
+<section id="calc" class="maker"><div class="wrap">
+ <h2>عندك ملف 3D؟ احسب سعره فوراً</h2><p class="sub">للمصممين والمهندسين: ارفع ملف STL أو 3MF، اختار الخامة واللون، وشوف السعر والوزن ووقت الطباعة لحظتها.</p>
  <div class="calc" id="calcCard">
   <div class="card">
    <div class="view" id="view" tabindex="0" role="button" aria-label="اختر ملف STL أو 3MF">
@@ -529,45 +595,6 @@ footer nav a{padding:8px 0}
    <p class="note">السعر تقديري ويتأكد بعد مراجعة الملف. أرفق الملف نفسه داخل محادثة واتساب. الألوان حسب التوفر.<br>الطلبات الصغيرة إلها رسم تجهيز صغير، وبيروح لحاله لما يكبر الطلب.<br>التوصيل 5$ لأي منطقة بلبنان، وممكن يتغيّر إذا المنطقة برّا نطاق شركة التوصيل. ما منربح عالتوصيل، هو أتعاب شركة التوصيل بس.<br><b>الدفع عند الاستلام.</b> للطلبات فوق 10$، منأكد الطلب بعربون عبر Whish Money.</p>
   </div>
  </div>
-</div></div>
-
-<section class="hl" aria-label="معلومات مهمة"><div class="wrap"><div class="hl-grid">
- <div class="hl-item"><div class="ic"><svg><use href="#i-truck"/></svg></div><div><h3>توصيل لكل لبنان</h3><p>5$ للطلب كلّه، لأي منطقة.</p></div></div>
- <div class="hl-item"><div class="ic"><svg><use href="#i-wallet"/></svg></div><div><h3>الدفع عند الاستلام</h3><p>للطلبات فوق 10$، تأكيد بعربون عبر Whish Money.</p></div></div>
- <div class="hl-item"><div class="ic"><svg><use href="#i-zap"/></svg></div><div><h3>سعر فوري لملفك</h3><p>ارفع ملف STL أو 3MF وشوف السعر لحظتها.</p></div></div>
- <div class="hl-item"><div class="ic"><svg><use href="#i-ruler"/></svg></div><div><h3>تصميم وهندسة عكسية</h3><p>ما عندك ملف؟ منرسملك القطعة من صورة أو قياس.</p></div></div>
-</div></div></section>
-
-<section id="shop" class="alt-bg"><div class="wrap">
- <h2>المتجر</h2><p class="sub">قطع جاهزة منطبعها عالطلب بالـ PLA وباللون اللي بتختاره. ضيف القطع للسلة، وابعت طلبك كله برسالة واتساب وحدة.</p>
- <div class="coll coll-cars" id="new">
-  <div class="coll-h"><div><h3><span class="hot">🔥 جديد</span>ميداليات السيارات</h3><p>إذا سيارتك إلها مكانة خاصة… هالميدالية إلك! واجهة سيارتك بتفاصيلها، ومنضيفلك <b>رقم سيارتك أو كتابة بتحبها</b>. اختار سيارتك واسألنا عالسعر.</p></div></div>
-  <div class="coll-grid" id="carsGrid"></div>
- </div>
- <div class="coll" id="charms">
-  <div class="coll-h"><div><h3>كولكشن الميداليات</h3><p>ميداليات بتحكي عن شغفك: قهوة، جيم، فوتبول، بوكس، جيمينغ، ولبنان. اختار تصميمك واسألنا عالسعر والألوان.</p></div></div>
-  <div class="coll-grid" id="charmsGrid"></div>
- </div>
- <div class="bundles-h"><h3>الباقات</h3><small>قطع بتمشي مع بعض، بطلب واحد</small></div>
- <div class="bundles" id="bundles"></div>
- <div class="bundles-h"><h3>الأقسام</h3></div>
- <div class="tiles" id="tiles"></div>
- <div id="catView" hidden>
-  <div class="shopbar"><button class="back" type="button" id="backCats"><svg><use href="#i-back"/></svg>كل الأقسام</button><h3 id="catTitle"></h3></div>
-  <div class="cats" id="cats" role="toolbar" aria-label="أقسام المتجر"></div>
-  <div class="products" id="products"></div>
- </div>
- <p class="shop-note">الأسعار تقريبية للقطعة الوحدة بالـ PLA ومن دون التوصيل (5$)، ومنأكدها عالواتساب. الطلبات الصغيرة إلها رسم تجهيز، وبيصغر لحاله كل ما زدت قطع لحد ما يروح. الدفع عند الاستلام. الصور توضيحية، والقطعة الحقيقية ممكن تختلف شوي باللون والتفاصيل. التصاميم من مصمّمين على Printables برخص بتسمح بالبيع، واسم كل مصمّم مذكور مع تصميمه.</p>
-</div></section>
-
-<section id="how"><div class="wrap">
- <h2>كيف نشتغل؟</h2><p class="sub">من الملف للقطعة بإيدك بأربع خطوات بسيطة.</p>
- <ol class="steps">
-  <li><h3>ارفع الملف</h3><p>ارفع ملف STL أو 3MF وشوف المعاينة والأبعاد مباشرة.</p></li>
-  <li><h3>اختر المواصفات</h3><p>الخامة، اللون، التعبئة، الجودة والكمية، والسعر بيتحدث فوراً.</p></li>
-  <li><h3>أرسل الطلب</h3><p>زر واتساب بيجهزلك رسالة فيها كل التفاصيل، وأنت بترفق الملف.</p></li>
-  <li><h3>استلم قطعتك</h3><p>منراجع الملف، منأكدلك السعر والموعد، ومنوصّلك القطعة لأي منطقة بلبنان.</p></li>
- </ol>
 </div></section>
 
 <section id="services" class="alt-bg"><div class="wrap">
@@ -615,7 +642,7 @@ footer nav a{padding:8px 0}
 
 <footer><div class="wrap">
  <a class="logo" href="#top" aria-label="كيان ميكر لاب"><svg class="m" aria-hidden="true"><use href="#logo-mark"/></svg><svg class="w" aria-hidden="true"><use href="#logo-word"/></svg></a>
- <nav aria-label="روابط"><a href="#calc">احسب السعر</a><a href="#shop">المتجر</a><a href="#services">الخدمات</a><a href="#faq">أسئلة</a></nav>
+ <nav aria-label="روابط"><a href="#calc">طباعة ملفك</a><a href="#shop">المتجر</a><a href="#services">الخدمات</a><a href="#faq">أسئلة</a></nav>
  <div class="socials" aria-label="تابعنا"></div>
  <a href="https://wa.me/96181424535" dir="ltr" target="_blank" rel="noopener">+961 81 424 535</a>
  <span>توصيل إلى كافة المناطق اللبنانية · متجر أونلاين</span>
@@ -656,6 +683,7 @@ var CFG={
  minOrderProfit:5, // أقل ربح من الطلب كلّه ($). إذا ربح القطع أقل، بينزاد "رسم تجهيز الطلب" بالفرق بس
  round:0.5,      // تقريب السعر لأقرب 0.5$
  delivery:5,     // التوصيل لأي منطقة بلبنان (مرة وحدة لكل طلب، بلا ربح)
+ collectionPrice:5, // سعر ميداليات الكولكشنات (فيك تحط سعر خاص لكل قطعة بالـ COLLECTIONS)
  depositOver:10, // الطلبات فوق هالسعر بتحتاج عربون عبر Whish Money لتأكيدها
  social:{        // روابط الحسابات (اتركه فاضي إذا ما في حساب)
   instagram:'https://www.instagram.com/kayan.maker.lab',
@@ -782,10 +810,9 @@ var PRODUCTS=[
  {id:57497,c:'gifts',n:'علبة هدية على شكل قلب',g:41,h:5.21,by:'Devmiser',lic:'CC BY',src:'https://www.printables.com/model/57497-heart-shaped-box-v2',img:'assets/products/57497.jpg'},
  {id:56287,c:'gifts',n:'سوار قلوب',g:10,h:1.55,by:'M4NU',lic:'CC BY',src:'https://www.printables.com/model/56287-unchain-my-heart-print-in-place-bracelet',img:'assets/products/56287.jpg'}
 ];
-/* ---- الكولكشنات (بلا سعر: الطلب عالواتساب) ---- */
-// لإضافة قطعة: زيد سطر بالـ items، وحط الصورة بـ assets/collection/<dir>/<k>.jpg
-var COLLECTIONS=[
- {grid:'carsGrid',dir:'cars',title:'ميداليات السيارات',
+/* ---- الكولكشنات: قطع بسعر ثابت، بتنضاف للسلة ---- */
+var COLLECTIONS=[ // price: سعر القطعة بالدولار (CFG.collectionPrice إذا ما في)
+ {grid:'carsGrid',dir:'cars',title:'ميداليات السيارات',opt:'الرقم أو الكتابة (اختياري)',
   ask:'\nموديل سيارتي وسنتها: \nالرقم أو الكتابة اللي بدي ياها: ',
   custom:{n:'سيارتك مش هون؟',d:'ابعتلنا موديل سيارتك، ومنصمملك ميداليتها.'},
   items:[
@@ -805,34 +832,17 @@ var COLLECTIONS=[
   {k:'spartan',n:'خوذة إسبارطي',d:'ميدالية خوذة بتفاصيل دقيقة'},
   {k:'cedar-map',n:'خريطة لبنان والأرزة',d:'ميدالية خريطة لبنان مع الأرزة'}]}
 ];
-(function(){
- var lb=$('lbDlg'),curC=null,curI=0;
- function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
- function img(C,c){return 'assets/collection/'+(C.dir?C.dir+'/':'')+c.k+'.jpg'}
- function ask(C,i){var c=i==null?null:C.items[i],base=location.origin+location.pathname.replace(/[^/]*$/,'');
-  var msg=c?'مرحباً كيان ميكر لاب 👋\nعجبتني «'+c.n+'» من '+C.title+'.\nقديش سعرها؟'+C.ask+'\n\nالصورة: '+base+img(C,c)
-           :'مرحباً كيان ميكر لاب 👋\nبدي ميدالية لسيارتي، وما لقيتها بـ'+C.title+'.'+C.ask+'\n(رح ابعتلكن صورة لسيارتي)';
-  window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank','noopener')}
- COLLECTIONS.forEach(function(C){
-  var g=$(C.grid);if(!g)return;
-  g.innerHTML=C.items.map(function(c,i){
-   return '<article class="kc"><button class="ph" type="button" data-z="'+i+'" aria-label="كبّر صورة '+esc(c.n)+'"><img src="'+img(C,c)+'" alt="'+esc(c.n)+'" loading="lazy"><span class="hot tag">جديد</span></button>'+
-   '<div class="bd2"><b>'+esc(c.n)+'</b><small>'+esc(c.d)+'</small><button class="btn wa" type="button" data-ask="'+i+'"><svg><use href="#i-wa"/></svg>اطلبها عالواتساب</button><span class="ask">السعر بالرسالة</span></div></article>'}).join('')+
-   (C.custom?'<article class="kc custom"><div class="ph"><div><svg><use href="#c-car"/></svg><b>'+esc(C.custom.n)+'</b></div></div><div class="bd2"><small>'+esc(C.custom.d)+'</small><button class="btn wa" type="button" data-custom="1"><svg><use href="#i-wa"/></svg>اطلب تصميم لسيارتك</button><span class="ask">ابعتلنا صورة سيارتك</span></div></article>':'');
-  g.addEventListener('click',function(e){
-   var a=e.target.closest('[data-ask]');if(a)return ask(C,+a.dataset.ask);
-   if(e.target.closest('[data-custom]'))return ask(C,null);
-   var z=e.target.closest('[data-z]');if(z){curC=C;curI=+z.dataset.z;$('lbImg').src=img(C,C.items[curI]);$('lbImg').alt=C.items[curI].n;lb.showModal?lb.showModal():lb.setAttribute('open','')}});
- });
- $('lbAsk').addEventListener('click',function(){if(curC)ask(curC,curI)});
- lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
-})();
+COLLECTIONS.forEach(function(C){C.items.forEach(function(c){
+ c.id='k-'+(C.dir||'charms')+'-'+c.k;c.img='assets/collection/'+(C.dir?C.dir+'/':'')+c.k+'.jpg';
+ PRODUCTS.push({id:c.id,c:'col',n:c.n,price:c.price!=null?c.price:CFG.collectionPrice,img:c.img,opt:C.opt||''})})});
 
 /* ---- pricing (shared) ---- */
 function unitPrice(cost){return Math.max(CFG.round,Math.round(cost*CFG.fail*CFG.profit/CFG.round)*CFG.round)}
 // رسم تجهيز الطلب: الفرق اللي بيكمّل ربح الطلب لـ CFG.minOrderProfit
 function orderFee(price,cost){var pr=price-cost*CFG.fail;return pr>=CFG.minOrderProfit?0:Math.ceil((CFG.minOrderProfit-pr)/CFG.round-1e-9)*CFG.round}
-function pCost(p){return p.g*CFG.mats.PLA.g+p.h*CFG.hourly}
+// القطع بسعر ثابت (الكولكشنات): سعرها محسوب فيه الربح، فتكلفتها بحساب رسم التجهيز = 0
+function pCost(p){return p.price!=null?0:p.g*CFG.mats.PLA.g+p.h*CFG.hourly}
+function unitOf(p){return p.price!=null?p.price:priceOf(p.g,p.h)}
 function priceOf(g,h){return unitPrice(g*CFG.mats.PLA.g+h*CFG.hourly)}
 var BUNDLES=[ // باقات: c = أيقونة القسم ، items = أرقام المنتجات
  {c:'desk',n:'باقة المكتب',items:[564262,359285,376433,27759]},
@@ -844,23 +854,24 @@ var toastT;function toast(msg){var t=$('toast');t.textContent=msg;t.classList.ad
 function bumpBar(){var b=$('cartbar');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 var CART=(function(){
  // السلة بتعيش بس جوّا نفس التبويب (sessionStorage): بتضل إذا حدّث الصفحة، وبتبلّش فاضية بكل زيارة جديدة
- var items={},KEY='kml-cart';
+ var items={},notes={},KEY='kml-cart';
  try{localStorage.removeItem(KEY)}catch(e){}
- try{items=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{}}catch(e){items={}}
- function save(){try{sessionStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+ try{items=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{};notes=JSON.parse(sessionStorage.getItem(KEY+'-n')||'{}')||{}}catch(e){items={};notes={}}
+ function save(){try{sessionStorage.setItem(KEY,JSON.stringify(items));sessionStorage.setItem(KEY+'-n',JSON.stringify(notes))}catch(e){}}
  function prod(id){return PRODUCTS.filter(function(p){return p.id==id})[0]}
  Object.keys(items).forEach(function(id){var q=Math.floor(Number(items[id]));if(!prod(id)||!(q>0))delete items[id];else items[id]=Math.min(500,q)});
  var subs=[];
  function changed(){save();subs.forEach(function(f){f()})}
  return{
   prod:prod,
-  add:function(id,n){items[id]=Math.min(500,(items[id]||0)+(n||1));changed()},
-  set:function(id,q){if(q>0)items[id]=Math.min(500,q);else delete items[id];changed()},
+  add:function(id,n,note){items[id]=Math.min(500,(items[id]||0)+(n||1));if(note){note=String(note).slice(0,60);notes[id]=notes[id]&&notes[id]!==note?notes[id]+' / '+note:note}changed()},
+  note:function(id){return notes[id]||''},
+  set:function(id,q){if(q>0)items[id]=Math.min(500,q);else{delete items[id];delete notes[id]}changed()},
   qty:function(id){return items[id]||0},
-  clear:function(){items={};changed()},
+  clear:function(){items={};notes={};changed()},
   list:function(){return Object.keys(items).map(function(id){return{p:prod(id),q:items[id]}})},
   on:function(f){subs.push(f)},
-  totals:function(L){L=L||this.list();var price=0,cost=0,n=0;L.forEach(function(x){price+=priceOf(x.p.g,x.p.h)*x.q;cost+=pCost(x.p)*x.q;n+=x.q});
+  totals:function(L){L=L||this.list();var price=0,cost=0,n=0;L.forEach(function(x){price+=unitOf(x.p)*x.q;cost+=pCost(x.p)*x.q;n+=x.q});
    var fee=n?orderFee(price,cost):0;return{n:n,price:price,cost:cost,fee:fee,del:n?CFG.delivery:0,sub:price+fee,total:price+fee+(n?CFG.delivery:0)}}
  }})();
 (function(){
@@ -916,9 +927,9 @@ var CART=(function(){
   var L=CART.list(),t=CART.totals(L);
   document.body.classList.toggle('has-cart',t.n>0);$('cartbar').hidden=!t.n;
   $('cbN').textContent=t.n;$('cbT').textContent=money(t.total);
-  $('cartItems').innerHTML=L.map(function(x){var p=x.p,u=priceOf(p.g,p.h);
+  $('cartItems').innerHTML=L.map(function(x){var p=x.p,u=unitOf(p),nt=CART.note(p.id);
    return '<div class="ci">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'<span class="ph">'+ic(p.c)+'</span>')+
-   '<div><div class="nm">'+esc(p.n)+'</div><div class="up"><bdi dir="ltr">'+money(u)+'</bdi> للقطعة</div></div>'+
+   '<div><div class="nm">'+esc(p.n)+'</div>'+(nt?'<div class="tx">✍️ '+esc(nt)+'</div>':'')+'<div class="up"><bdi dir="ltr">'+money(u)+'</bdi> للقطعة</div></div>'+
    '<div class="qty"><button type="button" data-q="'+p.id+'" data-d="1" aria-label="زيادة">+</button><span>'+x.q+'</span><button type="button" data-q="'+p.id+'" data-d="-1" aria-label="إنقاص">−</button></div></div>'}).join('');
   $('csSub').textContent=money(t.price);$('csFee').textContent=t.fee?money(t.fee):'—';$('csDel').textContent=money(t.del);$('csTot').textContent=money(t.total);
   var nd=nudgeTxt(t);$('cartNudge').textContent=nd[0];$('cartNudge').classList.toggle('ok',nd[1]);
@@ -932,12 +943,40 @@ var CART=(function(){
  $('cartClear').addEventListener('click',function(){CART.clear();dlg.close?dlg.close():dlg.removeAttribute('open');toast('فضيت السلة')});
  $('cartSend').addEventListener('click',function(){
   var L=CART.list(),t=CART.totals(L);if(!t.n)return;
-  var msg='مرحباً كيان ميكر لاب، بدي اطلب من المتجر:\n'+L.map(function(x){return '• '+x.p.n+' (#'+x.p.id+') × '+x.q+' = '+money(priceOf(x.p.g,x.p.h)*x.q)}).join('\n')+
+  var msg='مرحباً كيان ميكر لاب، بدي اطلب من المتجر:\n'+L.map(function(x){var nt=CART.note(x.p.id);return '• '+x.p.n+' × '+x.q+' = '+money(unitOf(x.p)*x.q)+(nt?'\n   ✍️ الكتابة/الرقم: '+nt:'')}).join('\n')+
    '\n\nسعر القطع: '+money(t.price)+(t.fee?'\nرسم تجهيز الطلب: '+money(t.fee):'')+'\nالتوصيل: '+money(t.del)+'\nالمجموع التقريبي: '+money(t.total)+
    '\n\n• المنطقة: '+($('cArea').value.trim()||'')+'\n• الألوان/ملاحظات: '+($('cNote').value.trim()||'')+'\n• الدفع: '+payTxt(t.sub);
   window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');
   CART.clear();$('cArea').value='';$('cNote').value='';dlg.close?dlg.close():dlg.removeAttribute('open');toast('✓ طلبك جاهز بالواتساب، كبس إرسال هونيك');
  });
+})();
+
+/* ---- عرض الكولكشنات (سعر واضح + ضيف للسلة) ---- */
+(function(){
+ var lb=$('lbDlg'),curP=null;
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+ function waCustom(C){var msg='مرحباً كيان ميكر لاب 👋\nبدي ميدالية لسيارتي، وما لقيتها بـ'+C.title+'.\nموديل سيارتي وسنتها: \nالرقم أو الكتابة اللي بدي ياها: \n(رح ابعتلكن صورة لسيارتي)';
+  window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank','noopener')}
+ function addItem(c,inp){var t=inp?inp.value.trim():'';CART.add(c.id,1,t);if(inp)inp.value='';toast('✓ انضافت للسلة: '+c.n+(t?' ('+t+')':''));bumpBar()}
+ COLLECTIONS.forEach(function(C){
+  var g=$(C.grid);if(!g)return;
+  function render(){g.innerHTML=C.items.map(function(c,i){var q=CART.qty(c.id),pr=c.price!=null?c.price:CFG.collectionPrice;
+   return '<article class="kc"><button class="ph" type="button" data-z="'+i+'" aria-label="كبّر صورة '+esc(c.n)+'"><img src="'+c.img+'" alt="'+esc(c.n)+'" loading="lazy"><span class="hot tag">جديد</span></button>'+
+   '<div class="bd2"><b>'+esc(c.n)+'</b><small>'+esc(c.d)+'</small>'+(C.opt?'<input class="opt" type="text" maxlength="40" placeholder="'+esc(C.opt)+'" aria-label="'+esc(C.opt)+'" data-o="'+i+'">':'')+
+   '<div class="row2"><span class="pr2">'+money(pr)+'</span><button class="btn add'+(q?' in':'')+'" type="button" data-add="'+i+'">'+(q?'✓ بالسلة ('+q+')':'+ ضيف للسلة')+'</button></div></div></article>'}).join('')+
+   (C.custom?'<article class="kc custom"><div class="ph"><div><svg><use href="#c-car"/></svg><b>'+esc(C.custom.n)+'</b></div></div><div class="bd2"><small>'+esc(C.custom.d)+'</small><button class="btn wa" type="button" data-custom="1"><svg><use href="#i-wa"/></svg>اطلب تصميم لسيارتك</button><span class="ask">ابعتلنا صورة سيارتك</span></div></article>':'')}
+  render();
+  CART.on(function(){var a=document.activeElement,keep=a&&a.classList&&a.classList.contains('opt')&&g.contains(a)?[a.dataset.o,a.value]:null;
+   [].slice.call(g.querySelectorAll('[data-add]')).forEach(function(b){var c=C.items[+b.dataset.add],q=CART.qty(c.id);b.classList.toggle('in',!!q);b.textContent=q?'✓ بالسلة ('+q+')':'+ ضيف للسلة'})});
+  g.addEventListener('click',function(e){
+   var a=e.target.closest('[data-add]');if(a){var i=+a.dataset.add;return addItem(C.items[i],g.querySelector('[data-o="'+i+'"]'))}
+   if(e.target.closest('[data-custom]'))return waCustom(C);
+   var z=e.target.closest('[data-z]');if(z){curP={C:C,i:+z.dataset.z};$('lbImg').src=C.items[curP.i].img;$('lbImg').alt=C.items[curP.i].n;lb.showModal?lb.showModal():lb.setAttribute('open','')}});
+  g.addEventListener('keydown',function(e){var o=e.target.closest('[data-o]');if(o&&e.key==='Enter'){e.preventDefault();addItem(C.items[+o.dataset.o],o)}});
+ });
+ $('lbAsk').innerHTML='<svg><use href="#c-gifts"/></svg>ضيف للسلة';$('lbAsk').classList.remove('wa');
+ $('lbAsk').addEventListener('click',function(){if(!curP)return;var c=curP.C.items[curP.i];lb.close();if(curP.C.opt){var o=$(curP.C.grid).querySelector('[data-o="'+curP.i+'"]');if(o){o.scrollIntoView({block:'center'});o.focus();toast('اكتب الرقم أو الكتابة وكبس ضيف للسلة');return}}addItem(c,null)});
+ lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
 })();
 
 /* ---- 3MF parsing ---- */
